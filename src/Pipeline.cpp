@@ -189,6 +189,10 @@ const std::vector<VkFormat>& PipelineGraphic::getColorAttachments() const noexce
 
 const std::optional<VkFormat>& PipelineGraphic::getDepthAttachment() const noexcept { return _depthAttachment; }
 
+void PipelineGraphic::setNext(const void* next) noexcept { _next = next; }
+
+const void* PipelineGraphic::getNext() const noexcept { return _next; }
+
 Pipeline::Pipeline(const Device& device) noexcept : _device(&device) {}
 
 Pipeline::Pipeline(const Device& device, const PipelineCache& pipelineCache) noexcept
@@ -244,6 +248,7 @@ void Pipeline::createGraphic(const PipelineGraphic& pipelineGraphic,
   // create pipeline
   VkPipelineRenderingCreateInfo renderingInfo = {};
   renderingInfo.sType = VK_STRUCTURE_TYPE_PIPELINE_RENDERING_CREATE_INFO;
+  renderingInfo.pNext = pipelineGraphic.getNext();
   auto colorAttachments = pipelineGraphic.getColorAttachments();
   renderingInfo.colorAttachmentCount = colorAttachments.size();
   renderingInfo.pColorAttachmentFormats = colorAttachments.data();

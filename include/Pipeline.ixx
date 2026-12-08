@@ -50,6 +50,7 @@ class PipelineGraphic final {
   std::optional<VkPipelineTessellationStateCreateInfo> _tessellationState;
   std::vector<VkFormat> _colorAttachments;
   std::optional<VkFormat> _depthAttachment;
+  const void* _next = nullptr;
 
  public:
   PipelineGraphic();
@@ -70,6 +71,9 @@ class PipelineGraphic final {
   void setTesselation(int patchControlPoints) noexcept;
   void setColorAttachments(const std::vector<VkFormat>& colorAttachments);
   void setDepthAttachment(std::optional<VkFormat> depthAttachment) noexcept;
+  // Extension structures for VkGraphicsPipelineCreateInfo, e.g. VkPipelineFragmentShadingRateStateCreateInfoKHR.
+  // They are chained after the rendering formats and must stay valid until createGraphic() returns.
+  void setNext(const void* next) noexcept;
 
   const VkPipelineDynamicStateCreateInfo& getDynamicState() const noexcept;
   const VkPipelineInputAssemblyStateCreateInfo& getInputAssembly() const noexcept;
@@ -82,6 +86,7 @@ class PipelineGraphic final {
   const std::optional<VkPipelineTessellationStateCreateInfo>& getTessellationState() const noexcept;
   const std::vector<VkFormat>& getColorAttachments() const noexcept;
   const std::optional<VkFormat>& getDepthAttachment() const noexcept;
+  const void* getNext() const noexcept;
 };
 
 class Pipeline final {

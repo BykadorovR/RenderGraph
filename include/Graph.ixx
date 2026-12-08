@@ -340,7 +340,9 @@ class Graph final {
 
   void calculate();
   // true -> need to call reset; an empty graph returns false without submitting work.
-  bool render();
+  // presentNext: extension structures for this frame's VkPresentInfoKHR, e.g. VkPresentTimesInfoGOOGLE.
+  // The caller enables their extensions; they must stay valid until render() returns.
+  bool render(const void* presentNext = nullptr);
   void reset(glm::ivec2 resolution);
 
   void print() const;

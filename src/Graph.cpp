@@ -978,7 +978,7 @@ void Graph::_preparePhysicalAccesses(std::span<std::future<void>> passRecordingT
        .stageMask = VK_PIPELINE_STAGE_2_ALL_COMMANDS_BIT});
 }
 
-bool Graph::render() {
+bool Graph::render(const void* presentNext) {
   if (_resourcesByPass.empty()) return false;
 
   _tracer->markFrame();
@@ -1110,6 +1110,7 @@ bool Graph::render() {
   const VkSwapchainKHR swapchain = _swapchain->getSwapchain();
   const VkPresentInfoKHR presentInfo{
       .sType = VK_STRUCTURE_TYPE_PRESENT_INFO_KHR,
+      .pNext = presentNext,
       .waitSemaphoreCount = 1,
       .pWaitSemaphores = &finished,
       .swapchainCount = 1,
